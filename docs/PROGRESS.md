@@ -14,8 +14,9 @@
 
 ## Not verified
 
-- The GitHub Actions workflow on GitHub.
-- Frame rate on real hardware; real phones and touch gestures; pointer lock with a real mouse; Firefox and Safari.
+- Frame rate across different hardware; phones and touch gestures; Firefox and Safari.
+
+The GitHub Actions workflow passes and the site is live on GitHub Pages; the owner reports it works.
 
 Graphics settings: Auto, Low, Medium and High, with an FPS readout. Auto starts at Medium and drops to Low below 45 FPS.
 
@@ -25,8 +26,8 @@ Minimap (M to enlarge), a logo, an arched gateway, pediment, dome, windows, arch
 
 Roaming people with pathfinding between rooms, an information desk attendant and a guided tour. Figures have jointed legs and more detail; Low graphics hides the three extra visitors.
 
-36 exhibits (including four Technical Lab diagrams) written from the CV and LinkedIn with a reading panel (no screenshots or certificate images yet), deeper dialogue, chats between people and speech bubbles.
+36 exhibits (including four Technical Lab diagrams) written from the CV, LinkedIn, certificates and the Medium article list, with a reading panel, deeper dialogue, chats between people and speech bubbles. No sound, at the owner's request.
 
 ## Still to do
 
-Screenshots and certificate images, the portfolio directory and search, directory and search (6), audio and atmosphere (7), mobile tuning (8), final testing and deployment (9).
+Project screenshots, a searchable portfolio list, a link preview image and mobile tuning.
