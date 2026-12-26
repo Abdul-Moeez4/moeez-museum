@@ -107,7 +107,7 @@ export function buildFurnishings(b: Builder, m: Materials): { sculpture: Group }
   };
   const planter = (x: number, z: number) => {
     b.box(m.navy, x, 0, z, 0.8, 0.7, 0.8, true);
-    b.blob(m.leaf, x, 1.15, z, 0.55);
+    b.blob(m.indoorLeaf, x, 1.15, z, 0.55);
     b.floor(m.shadow, x, 0.007, z, 1.5, 1.5);
   };
   const plinth = (x: number, z: number) => {

@@ -28,6 +28,7 @@ export function createMaterials() {
     lawn: outdoor(paint('#ffffff', 1, { map: grass() })),
     bark: outdoor(paint('#5b4331', 1)),
     leaf: outdoor(paint('#4c6b3a', 1, { flatShading: true })),
+    indoorLeaf: paint('#4c6b3a', 1, { flatShading: true }),
     hedge: outdoor(paint('#3f5a34', 1)),
     lamp: glow('#fff0cc'),
     cyan: glow('#48c6d9'),

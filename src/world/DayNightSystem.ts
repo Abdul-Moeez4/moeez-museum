@@ -17,6 +17,8 @@ import type { Materials } from './materials';
 
 export type TimeChoice = 'cycle' | 'day' | 'sunset' | 'night';
 
+/** How brightly plants still show at night, so their green does not turn black. */
+const NIGHT_PLANT = new Color(0.65, 0.9, 0.8);
 const FIXED = { day: 12, sunset: 18, night: 23 } as const;
 /** Real seconds for one museum day. */
 const DAY_LENGTH = 240;
@@ -67,6 +69,11 @@ export class DayNightSystem implements System {
     (this.scene.fog as Fog).color.copy(this.sky);
     this.tint.setRGB(...tint, SRGBColorSpace);
     for (const [colour, original] of this.base) colour.copy(original).multiply(this.tint);
+    const plantTint = this.tint.clone().lerp(NIGHT_PLANT, night);
+    for (const { color } of [this.materials.leaf, this.materials.hedge]) {
+      const original = this.base.find(([live]) => live === color)![1];
+      color.copy(original).multiply(plantTint);
+    }
     this.materials.window.color.set('#33465c').lerp(new Color('#ffcf7a'), night);
     this.materials.outLamp.color.set('#b9b4a4').lerp(new Color('#fff0cc'), night);
     (this.stars.material as PointsMaterial).opacity = Math.max(0, night - 0.3) / 0.7;
