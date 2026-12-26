@@ -23,8 +23,8 @@ describe('exhibits', () => {
   });
 
   it('has the file for every scan', () => {
-    const scans = EXHIBITS.flatMap((e) => (e.image ? [e.image.file] : []));
-    expect(scans).toHaveLength(3);
+    const scans = EXHIBITS.flatMap((e) => (e.images ?? []).map((i) => i.file));
+    expect(scans).toHaveLength(13);
     for (const file of scans) expect(existsSync(`public/${file}`)).toBe(true);
   });
 
