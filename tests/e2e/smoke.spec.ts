@@ -266,7 +266,7 @@ test('opens an exhibit, and people chat in speech bubbles', async ({ page }, tes
   await expect(page.locator('#read')).toHaveText('Read: AuditX (E)');
   await page.screenshot({ path: testInfo.outputPath('wall.png') });
   await page.keyboard.press('e');
-  await expect(page.locator('#reader')).toContainText('1 of 31 exhibits read');
+  await expect(page.locator('#reader')).toContainText('1 of 36 exhibits read');
   await page.screenshot({ path: testInfo.outputPath('story.png') });
   await page.keyboard.press('Escape');
   await expect(page.locator('#reader')).toBeHidden();
