@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CHARACTERS } from '../../src/data/characters';
 import { CHATS } from '../../src/data/chats';
@@ -19,6 +20,12 @@ describe('exhibits', () => {
     const hung = hangExhibits();
     expect(exhibitInView(hung, { x: -23, z: -12 }, 0)?.id).toBe('auditx');
     expect(exhibitInView(hung, { x: -23, z: -12 }, Math.PI)).toBeUndefined();
+  });
+
+  it('has the file for every scan', () => {
+    const scans = EXHIBITS.flatMap((e) => (e.image ? [e.image.file] : []));
+    expect(scans).toHaveLength(3);
+    for (const file of scans) expect(existsSync(`public/${file}`)).toBe(true);
   });
 
   it('never publishes a phone number', () => {

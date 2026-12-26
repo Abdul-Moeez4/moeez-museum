@@ -18,6 +18,8 @@ export interface Exhibit {
   links: { label: string; url: string }[];
   /** Steps drawn as a diagram on the wall instead of the hook. */
   flow?: string[];
+  /** A scan in `public/`, shown on the wall and in the reading panel. */
+  image?: { file: string; alt: string };
 }
 
 const MEDIUM = { label: 'Read on Medium', url: 'https://medium.com/@abdulmoeezsiddiqui4' };
@@ -26,7 +28,7 @@ export const PROFILE_LINKS = [
   { label: 'Medium', url: MEDIUM.url },
 ];
 
-type Extra = Partial<Pick<Exhibit, 'highlights' | 'tags' | 'links' | 'flow'>>;
+type Extra = Partial<Pick<Exhibit, 'highlights' | 'tags' | 'links' | 'flow' | 'image'>>;
 const make = (
   room: ExhibitRoom,
   id: string,
@@ -48,6 +50,7 @@ const make = (
   tags: extra.tags ?? [],
   links: extra.links ?? [],
   flow: extra.flow,
+  image: extra.image,
 });
 
 export const EXHIBITS: readonly Exhibit[] = [
@@ -241,7 +244,13 @@ export const EXHIBITS: readonly Exhibit[] = [
       'Also built the Employee Portal access-approval system from end to end, with email approval by token, manager and employee roles and secure sign-in, plus the Ops Portal login flow.',
       'Working with European operations teams brought first-hand exposure to GDPR requirements.',
     ],
-    { tags: ['PagerDuty', 'Prometheus', 'Grafana', 'Graylog', 'Angular', 'Spring Boot'] },
+    {
+      tags: ['PagerDuty', 'Prometheus', 'Grafana', 'Graylog', 'Angular', 'Spring Boot'],
+      image: {
+        file: 'certificates/telenor.jpg',
+        alt: 'Telenor SparkShip 2026 certificate of completion',
+      },
+    },
   ),
   make(
     'experience',
@@ -255,7 +264,10 @@ export const EXHIBITS: readonly Exhibit[] = [
       'Built an automated alerting pipeline joining Wazuh to n8n, which removed manual triage steps and sped up response.',
       'Led malware investigations from first detection to root cause, pulled out indicators of compromise and wrote it all up for handover.',
     ],
-    { tags: ['Wazuh', 'n8n', 'MITRE ATT&CK', 'Incident response'] },
+    {
+      tags: ['Wazuh', 'n8n', 'MITRE ATT&CK', 'Incident response'],
+      image: { file: 'certificates/itsolera.jpg', alt: 'ITSOLERA certificate of internship' },
+    },
   ),
   make(
     'experience',
@@ -267,7 +279,13 @@ export const EXHIBITS: readonly Exhibit[] = [
     [
       'Researched emerging threats and safe habits online, then turned technical ideas into clear awareness content for a national audience.',
     ],
-    { tags: ['Research', 'Awareness writing'] },
+    {
+      tags: ['Research', 'Awareness writing'],
+      image: {
+        file: 'certificates/ncert.jpg',
+        alt: 'National CERT internship completion certificate',
+      },
+    },
   ),
   make(
     'experience',

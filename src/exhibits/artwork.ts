@@ -90,5 +90,28 @@ export function exhibitArtwork(exhibit: Exhibit): MeshBasicMaterial {
   const map = new CanvasTexture(canvas);
   map.colorSpace = SRGBColorSpace;
   map.anisotropy = 8;
+  if (exhibit.image) {
+    // The scan replaces the poster once it has loaded; the poster stays if it cannot.
+    const scan = new Image();
+    scan.onload = () => {
+      c.fillStyle = '#0d1226';
+      c.fillRect(0, 0, 768, 512);
+      c.fillStyle = accent;
+      c.fillRect(0, 0, 14, 512);
+      c.textAlign = 'center';
+      c.fillStyle = '#f7f0df';
+      c.font = '32px Georgia, serif';
+      c.fillText(exhibit.title, 391, 40, 720);
+      const scale = Math.min(720 / scan.width, 424 / scan.height);
+      const width = scan.width * scale;
+      const height = scan.height * scale;
+      c.drawImage(scan, 391 - width / 2, 56 + (424 - height) / 2, width, height);
+      c.fillStyle = '#8d99b8';
+      c.font = '20px sans-serif';
+      c.fillText('Press E to read the story', 391, 502);
+      map.needsUpdate = true;
+    };
+    scan.src = import.meta.env.BASE_URL + exhibit.image.file;
+  }
   return new MeshBasicMaterial({ map, toneMapped: false });
 }
