@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Abdul Moeez Siddiqui: a 3D cybersecurity portfolio museum." />
+    <link rel="icon" href="data:," />
+    <title>The Moeez Museum</title>
+    <meta
+      name="claude:search"
+      content="A first-person 3D museum you can walk through, with galleries, doorways and exhibit frames. Visitors move with keyboard and mouse or touch. A virtual portfolio gallery."
+    />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" tabindex="0" aria-label="3D view of the museum"></canvas>
+      <p id="room" aria-live="polite"></p>
+      <p id="fps" hidden></p>
+      <button id="pause" type="button" hidden>Menu</button>
+      <canvas id="minimap" width="360" height="380" role="img" aria-label="Minimap"></canvas>
+      <section id="tour" hidden aria-label="Guided tour">
+        <p id="tour-text" class="sr-only" aria-live="polite"></p>
+        <button id="tour-next" type="button">Next (N)</button>
+        <button id="tour-end" type="button">End tour (X)</button>
+      </section>
+      <div id="bubbles" aria-live="off"></div>
+      <button id="read" type="button" hidden></button>
+      <section id="reader" hidden role="dialog" aria-labelledby="reader-title">
+        <button id="reader-close" type="button">Close (Esc)</button>
+        <div id="reader-body"></div>
+      </section>
+      <button id="talk" type="button" hidden></button>
+      <section id="dialogue" hidden aria-labelledby="speaker">
+        <h2 id="speaker"></h2>
+        <p id="line" class="sr-only" aria-live="polite"></p>
+        <div id="choices"></div>
+      </section>
+      <div id="stick" aria-hidden="true"><div id="knob"></div></div>
+      <section id="menu" hidden aria-labelledby="menu-title">
+        <h1 id="menu-title">The Moeez Museum</h1>
+        <p>Cybersecurity portfolio of Abdul Moeez Siddiqui</p>
+        <button id="enter" type="button">Enter Museum</button>
+        <div class="settings">
+          <label for="graphics">Graphics</label>
+          <select id="graphics">
+            <option value="auto">Auto</option>
+            <option value="low">Low (fastest)</option>
+            <option value="medium">Medium</option>
+            <option value="high">High (best looking)</option>
+          </select>
+          <label for="time">Time of day</label>
+          <select id="time">
+            <option value="cycle">Day and night cycle</option>
+            <option value="day">Day</option>
+            <option value="sunset">Sunset</option>
+            <option value="night">Night</option>
+          </select>
+          <label for="voices">Voices</label>
+          <select id="voices">
+            <option value="spoken">Spoken</option>
+            <option value="mumble">Mumble sounds</option>
+            <option value="off">Off</option>
+          </select>
+          <label><input id="show-fps" type="checkbox" /> Show FPS</label>
+        </div>
+        <dl class="keys desktop">
+          <dt>Move</dt>
+          <dd>W A S D or arrow keys</dd>
+          <dt>Look</dt>
+          <dd>Mouse (or drag)</dd>
+          <dt>Run</dt>
+          <dd>Shift</dd>
+          <dt>Talk</dt>
+          <dd>E near a person</dd>
+          <dt>Read</dt>
+          <dd>E at a picture</dd>
+          <dt>Map</dt>
+          <dd>M to enlarge</dd>
+          <dt>Menu</dt>
+          <dd>Esc</dd>
+        </dl>
+        <p class="mobile">Drag the left side to walk and the right side to look around.</p>
+      </section>
+      <div id="overlay" role="status" aria-live="polite">
+        <h1>The Moeez Museum</h1>
+        <p id="overlay-message">Loading</p>
+        <progress id="overlay-progress" max="1" value="0" aria-label="Loading progress"></progress>
+      </div>
+    </main>
+    <noscript>The Moeez Museum needs JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
