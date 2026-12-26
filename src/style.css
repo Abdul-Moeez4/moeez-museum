@@ -402,13 +402,3 @@ body:not(.touch) #stick {
   max-width: min(24rem, 86vw);
   font-size: 0.95rem;
 }
-
-#reader a.scan {
-  display: block;
-  margin-right: 0;
-}
-#reader .scan img {
-  display: block;
-  width: 100%;
-  height: auto;
-}

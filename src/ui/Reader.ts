@@ -49,16 +49,6 @@ export class Reader {
     add('p', exhibit.subtitle, 'subtitle');
     add('p', exhibit.hook, 'hook');
     for (const paragraph of exhibit.story) add('p', paragraph);
-    for (const scan of exhibit.images ?? []) {
-      const link = add('a', '', 'scan') as HTMLAnchorElement;
-      link.href = import.meta.env.BASE_URL + scan.file;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      const img = document.createElement('img');
-      img.src = link.href;
-      img.alt = scan.alt;
-      link.append(img);
-    }
     for (const [items, className] of [
       [exhibit.highlights, 'highlights'],
       [exhibit.tags, 'tags'],

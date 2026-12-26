@@ -25,7 +25,7 @@ Minimap (M to enlarge), a logo, an arched gateway, pediment, dome, windows, arch
 
 Roaming people with pathfinding between rooms, an information desk attendant and a guided tour. Figures have jointed legs and more detail; Low graphics hides the three extra visitors.
 
-31 exhibits (including four Technical Lab diagrams) written from the CV and LinkedIn with a reading panel (certificate scans are in; no project screenshots yet), deeper dialogue, chats between people and speech bubbles.
+31 exhibits (including four Technical Lab diagrams) written from the CV and LinkedIn with a reading panel (no screenshots or certificate images yet), deeper dialogue, chats between people and speech bubbles.
 
 ## Still to do
 

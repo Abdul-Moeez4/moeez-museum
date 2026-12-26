@@ -18,8 +18,6 @@ export interface Exhibit {
   links: { label: string; url: string }[];
   /** Steps drawn as a diagram on the wall instead of the hook. */
   flow?: string[];
-  /** Scans in `public/`, shown on the wall and in the reading panel. */
-  images?: { file: string; alt: string }[];
 }
 
 const MEDIUM = { label: 'Read on Medium', url: 'https://medium.com/@abdulmoeezsiddiqui4' };
@@ -28,7 +26,7 @@ export const PROFILE_LINKS = [
   { label: 'Medium', url: MEDIUM.url },
 ];
 
-type Extra = Partial<Pick<Exhibit, 'highlights' | 'tags' | 'links' | 'flow' | 'images'>>;
+type Extra = Partial<Pick<Exhibit, 'highlights' | 'tags' | 'links' | 'flow'>>;
 const make = (
   room: ExhibitRoom,
   id: string,
@@ -50,7 +48,6 @@ const make = (
   tags: extra.tags ?? [],
   links: extra.links ?? [],
   flow: extra.flow,
-  images: extra.images,
 });
 
 export const EXHIBITS: readonly Exhibit[] = [
@@ -244,15 +241,7 @@ export const EXHIBITS: readonly Exhibit[] = [
       'Also built the Employee Portal access-approval system from end to end, with email approval by token, manager and employee roles and secure sign-in, plus the Ops Portal login flow.',
       'Working with European operations teams brought first-hand exposure to GDPR requirements.',
     ],
-    {
-      tags: ['PagerDuty', 'Prometheus', 'Grafana', 'Graylog', 'Angular', 'Spring Boot'],
-      images: [
-        {
-          file: 'certificates/telenor.jpg',
-          alt: 'Telenor SparkShip 2026 certificate of completion',
-        },
-      ],
-    },
+    { tags: ['PagerDuty', 'Prometheus', 'Grafana', 'Graylog', 'Angular', 'Spring Boot'] },
   ),
   make(
     'experience',
@@ -266,10 +255,7 @@ export const EXHIBITS: readonly Exhibit[] = [
       'Built an automated alerting pipeline joining Wazuh to n8n, which removed manual triage steps and sped up response.',
       'Led malware investigations from first detection to root cause, pulled out indicators of compromise and wrote it all up for handover.',
     ],
-    {
-      tags: ['Wazuh', 'n8n', 'MITRE ATT&CK', 'Incident response'],
-      images: [{ file: 'certificates/itsolera.jpg', alt: 'ITSOLERA certificate of internship' }],
-    },
+    { tags: ['Wazuh', 'n8n', 'MITRE ATT&CK', 'Incident response'] },
   ),
   make(
     'experience',
@@ -281,12 +267,7 @@ export const EXHIBITS: readonly Exhibit[] = [
     [
       'Researched emerging threats and safe habits online, then turned technical ideas into clear awareness content for a national audience.',
     ],
-    {
-      tags: ['Research', 'Awareness writing'],
-      images: [
-        { file: 'certificates/ncert.jpg', alt: 'National CERT internship completion certificate' },
-      ],
-    },
+    { tags: ['Research', 'Awareness writing'] },
   ),
   make(
     'experience',
@@ -387,18 +368,6 @@ export const EXHIBITS: readonly Exhibit[] = [
       'Certified Phishing Prevention Specialist (CPPS).',
       'API Security in the World of DevSecOps, APIsec University.',
     ],
-    {
-      images: [
-        {
-          file: 'certificates/iso-27001.jpg',
-          alt: 'SkillFront ISO/IEC 27001:2022 Information Security Associate certificate',
-        },
-        {
-          file: 'certificates/apisec.jpg',
-          alt: 'APIsec University certificate, API Security in the World of DevSecOps',
-        },
-      ],
-    },
   ),
   make(
     'certificates',
@@ -412,14 +381,6 @@ export const EXHIBITS: readonly Exhibit[] = [
       'Foundations of Log Analysis for Cyber Defense.',
       'BelkaSoft Windows Forensics.',
     ],
-    {
-      images: [
-        {
-          file: 'certificates/belkasoft.jpg',
-          alt: 'Belkasoft Windows Forensics certificate of completion',
-        },
-      ],
-    },
   ),
   make(
     'certificates',
@@ -428,23 +389,7 @@ export const EXHIBITS: readonly Exhibit[] = [
     'Training',
     'Networking',
     'Know the network before you defend it.',
-    [
-      'Network Technician Career Path.',
-      'Network Security.',
-      'Learner Achievement Award, Networking Academy Learn-A-Thon 2026.',
-    ],
-    {
-      images: [
-        {
-          file: 'certificates/cisco-network-technician.jpg',
-          alt: 'Cisco Networking Academy Network Technician Career Path Exam certificate',
-        },
-        {
-          file: 'certificates/cisco-learnathon.jpg',
-          alt: 'Cisco Networking Academy Learn-A-Thon 2026 Learner Achievement Award',
-        },
-      ],
-    },
+    ['Network Technician Career Path.', 'Network Security.'],
   ),
   make(
     'certificates',
@@ -454,18 +399,6 @@ export const EXHIBITS: readonly Exhibit[] = [
     'Cloud',
     'Building in the cloud, securely.',
     ['Cloud Foundations, Cloud Security, Microservices and CI/CD, IAM and Web App Builder.'],
-    {
-      images: [
-        {
-          file: 'certificates/aws-security-foundations.jpg',
-          alt: 'AWS Academy Cloud Security Foundations training badge certificate',
-        },
-        {
-          file: 'certificates/aws-security-builder.jpg',
-          alt: 'AWS Academy Cloud Security Builder training badge certificate',
-        },
-      ],
-    },
   ),
   make(
     'certificates',
@@ -475,19 +408,6 @@ export const EXHIBITS: readonly Exhibit[] = [
     'Simulations',
     'Trying the job on for size.',
     ['AIG Shields Up.', 'Mastercard Cybersecurity.', 'PwC US Cyber Security Consulting.'],
-    {
-      images: [
-        {
-          file: 'certificates/forage-pwc.jpg',
-          alt: 'PwC Cyber Security Consulting Simulation certificate',
-        },
-        { file: 'certificates/forage-aig.jpg', alt: 'AIG Shields Up job simulation certificate' },
-        {
-          file: 'certificates/forage-mastercard.jpg',
-          alt: 'Mastercard Cybersecurity job simulation certificate',
-        },
-      ],
-    },
   ),
 
   make(
