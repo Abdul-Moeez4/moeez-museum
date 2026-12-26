@@ -34,8 +34,6 @@ export interface Speech {
   z: number;
   /** Addressed to the visitor: always kept on screen. */
   focus?: boolean;
-  /** Part of the guided tour. */
-  tour?: boolean;
 }
 
 interface Chat {
@@ -143,7 +141,7 @@ export class CharacterSystem implements System {
     const tour = this.tourState();
     if (tour) {
       const { data, body } = this.guide();
-      out.push({ id: data.id, text: tour.text, x: body.x, z: body.z, focus: true, tour: true });
+      out.push({ id: data.id, text: tour.text, x: body.x, z: body.z, focus: true });
     }
     for (const chat of this.chats) {
       const npc = chat.pair[chat.line % 2]!;

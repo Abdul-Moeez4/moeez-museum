@@ -290,23 +290,3 @@ test('hangs every project poster', async ({ page }, testInfo) => {
     await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
   }
 });
-
-test('reads the guide aloud, and can be switched off', async ({ page }) => {
-  await page.addInitScript(() => {
-    const spoken: string[] = [];
-    Object.assign(window, { spoken });
-    window.speechSynthesis.getVoices = () => [{ lang: 'en-GB' } as SpeechSynthesisVoice];
-    window.speechSynthesis.speak = (u) => void spoken.push(u.text);
-    // The stand-in voice above is not a real one, so the voice property must accept it.
-    Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { set() {} });
-  });
-  await open(page);
-  await page.locator('#graphics').selectOption('low');
-  await page.getByRole('button', { name: 'Enter Museum' }).click();
-  await page.evaluate(() => museum.player.teleport(2.4, -1.4, 0, -0.05));
-  await expect(page.locator('#talk')).toBeVisible();
-  await page.keyboard.press('e');
-  const spoken = () =>
-    page.evaluate(() => (window as unknown as { spoken: string[] }).spoken.join(' '));
-  await expect.poll(spoken).toContain('Welcome to the Moeez Museum');
-});

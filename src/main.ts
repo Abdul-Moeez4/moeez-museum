@@ -1,6 +1,4 @@
 import { PerspectiveCamera, Scene } from 'three';
-import { BrowserSpeaker } from './audio/BrowserSpeaker';
-import { VoiceSystem, type VoiceChoice } from './audio/VoiceSystem';
 import { CharacterSystem } from './characters/CharacterSystem';
 import { disposeObject } from './core/disposeObject';
 import { Engine } from './core/Engine';
@@ -126,22 +124,6 @@ function boot(overlay: Overlay): void {
   );
 
   engine.add(new Bubbles(element('bubbles'), camera, () => people.speeches()));
-
-  const speaker = new BrowserSpeaker();
-  const voices = new VoiceSystem(
-    speaker,
-    () => people.speeches(),
-    player,
-    () => !document.hidden && (input.enabled || Boolean(people.talkingTo)),
-  );
-  element('enter').addEventListener('click', () => speaker.unlock());
-  const voiceSelect = element('voices') as HTMLSelectElement;
-  voiceSelect.addEventListener('change', () => {
-    voices.choice = voiceSelect.value as VoiceChoice;
-  });
-  // Frames stop in a hidden tab, so silence it here.
-  document.addEventListener('visibilitychange', () => document.hidden && speaker.stop());
-  engine.add(voices);
 
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
