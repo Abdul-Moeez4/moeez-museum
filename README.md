@@ -10,6 +10,7 @@ A walkable 3D museum that doubles as the cybersecurity portfolio of **Abdul Moee
 
 | Room          | On the walls                                                             |
 | ------------- | ------------------------------------------------------------------------ |
+| Outside       | FAST NUCES campus and a timeline from 2022 to today                      |
 | Reception     | Information desk and the way to every gallery                            |
 | Projects      | AuditX, J.A.T Wallet, the threat detection lab, AWS projects and more    |
 | Experience    | Teaching, internships and research                                       |

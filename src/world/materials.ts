@@ -30,13 +30,28 @@ export function createMaterials() {
     leaf: outdoor(paint('#4c6b3a', 1, { flatShading: true })),
     indoorLeaf: paint('#4c6b3a', 1, { flatShading: true }),
     hedge: outdoor(paint('#3f5a34', 1)),
+    cream: outdoor(paint('#fbf1d6', 0.9)),
+    portal: outdoor(paint('#f4c9ae', 0.9)),
+    teal: outdoor(paint('#2c8a8c', 0.5)),
+    white: outdoor(paint('#e8e4da', 0.85)),
+    pot: outdoor(paint('#a8433d', 0.8)),
+    flower: outdoor(paint('#c4548c', 1, { flatShading: true })),
+    water: outdoor(paint('#4f9bb8', 0.2)),
+    asphalt: outdoor(paint('#6d6b70', 1)),
+    courtBlue: outdoor(paint('#4a9bd0', 0.9)),
+    courtPink: outdoor(paint('#c08597', 0.9)),
+    courtYellow: outdoor(paint('#e0b94f', 0.9)),
     lamp: glow('#fff0cc'),
     cyan: glow('#48c6d9'),
     shadow: new MeshBasicMaterial({ map: contactShadow(), transparent: true, depthWrite: false }),
   };
   const { outGold, outMetal, outOak, dome, facade, paving, lawn, bark, leaf, hedge } = materials;
+  const { cream, portal, teal, white, pot, flower, water, asphalt } = materials;
+  const { courtBlue, courtPink, courtYellow } = materials;
   /** Surfaces that darken and warm with the time of day. */
   const outdoors = [outGold, outMetal, outOak, dome, facade, paving, lawn, bark, leaf, hedge];
+  outdoors.push(cream, portal, teal, white, pot, flower, water, asphalt);
+  outdoors.push(courtBlue, courtPink, courtYellow);
   return { ...materials, outdoors };
 }
 

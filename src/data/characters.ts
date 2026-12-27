@@ -512,4 +512,52 @@ export const CHARACTERS: readonly Character[] = [
       ['What is triage?', 'Sorting alerts by severity, so the real threats get attention first.'],
     ]),
   },
+  {
+    id: 'campus-a',
+    name: 'Student',
+    look: {
+      shirt: '#2f6b4f',
+      trousers: '#2b2f3c',
+      hair: '#231a16',
+      skin: '#c68e6a',
+      accent: '#d4a94e',
+      outfit: 'casual',
+      hairStyle: 'short',
+    },
+    home: [-2.6, 51.8],
+    stops: [],
+    facing: 1.57,
+    extra: true,
+    dialogue: talk('Welcome to campus!', [
+      [
+        'What did Moeez study here?',
+        'Cyber security: a BS from 2022 to 2026, and an MS since 2026.',
+      ],
+      ['Where is the museum?', 'Follow the timeline path north. It ends at the arch.'],
+    ]),
+  },
+  {
+    id: 'campus-b',
+    name: 'Student',
+    look: {
+      shirt: '#a83b46',
+      trousers: '#2b2f3c',
+      hair: '#1c120c',
+      skin: '#d9a47c',
+      accent: '#d4a94e',
+      outfit: 'casual',
+      hairStyle: 'long',
+    },
+    home: [-1.2, 51.8],
+    stops: [],
+    facing: -1.57,
+    extra: true,
+    dialogue: talk('Nice day for the lawn.', [
+      [
+        'What did Moeez study here?',
+        'Cyber security: a BS from 2022 to 2026, and an MS since 2026.',
+      ],
+      ['Where is the museum?', 'Follow the timeline path north. It ends at the arch.'],
+    ]),
+  },
 ];

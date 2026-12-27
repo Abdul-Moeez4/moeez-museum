@@ -43,5 +43,9 @@ export const CHATS: Record<string, string[][]> = {
     ['A BS and then an MS in Cyber Security.', 'No sign of stopping, then.'],
   ],
   'Technical Lab': [['Do these servers do anything?', 'They blink very professionally.']],
+  'FAST Campus': [
+    ['That dome is hard to miss.', 'Best landmark for finding your way.'],
+    ['Heading to the museum?', 'Following the timeline there.', 'Walk it in order: 2022 first.'],
+  ],
   Outside: [['Nice arch.', 'Wait until you see it at night.']],
 };

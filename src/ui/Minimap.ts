@@ -1,8 +1,11 @@
 import type { System } from '../core/System';
 import type { Point } from '../physics/CollisionWorld';
+import { CAMPUS_BLOCKS } from '../world/campus';
 import { DOORWAYS, ROOMS } from '../world/layout';
 
 const VIEW = { minX: -30, maxX: 28, minZ: -39, maxZ: 22 };
+/** Zoomed out once the visitor heads toward the campus. */
+const WIDE = { minX: -36, maxX: 36, minZ: -39, maxZ: 81 };
 const SHORT: Record<string, string> = { certificates: 'Certs', lab: 'Lab' };
 
 /** North-up floor plan with the visitor and everyone else. Press M to enlarge. */
@@ -43,9 +46,10 @@ export class Minimap implements System {
   private draw(): void {
     const c = this.context;
     const { width, height } = this.canvas;
-    const scale = Math.min(width / (VIEW.maxX - VIEW.minX), height / (VIEW.maxZ - VIEW.minZ));
-    const px = (x: number) => (x - VIEW.minX) * scale;
-    const pz = (z: number) => (z - VIEW.minZ) * scale;
+    const view = this.visitor.position.z > 21 ? WIDE : VIEW;
+    const scale = Math.min(width / (view.maxX - view.minX), height / (view.maxZ - view.minZ));
+    const px = (x: number) => (x - view.minX) * scale;
+    const pz = (z: number) => (z - view.minZ) * scale;
     c.clearRect(0, 0, width, height);
     const { x, z } = this.visitor.position;
     c.lineWidth = 2;
@@ -62,6 +66,16 @@ export class Minimap implements System {
       c.strokeRect(px(room.minX), pz(room.minZ), w, h);
       c.fillStyle = '#f2eadb';
       c.fillText(SHORT[room.id] ?? room.name, px(room.minX) + w / 2, pz(room.minZ) + h / 2);
+    }
+    if (view === WIDE) {
+      for (const block of CAMPUS_BLOCKS) {
+        const w = (block.maxX - block.minX) * scale;
+        const h = (block.maxZ - block.minZ) * scale;
+        c.fillStyle = '#31564f';
+        c.fillRect(px(block.minX), pz(block.minZ), w, h);
+        c.fillStyle = '#f2eadb';
+        c.fillText(block.label, px(block.minX) + w / 2, pz(block.minZ) + h / 2);
+      }
     }
     c.fillStyle = '#f2eadb';
     for (const door of DOORWAYS) c.fillRect(px(door.x) - 3, pz(door.z) - 3, 6, 6);

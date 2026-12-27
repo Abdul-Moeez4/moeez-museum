@@ -4,7 +4,7 @@ import type { Materials } from './materials';
 import { neonSign } from './neon';
 
 export function buildExterior(b: Builder, m: Materials): void {
-  b.floor(m.lawn, 0, -0.03, -9, 160, 160);
+  b.floor(m.lawn, 0, -0.03, 14, 170, 200);
   b.floor(m.paving, 0, -0.015, 13, 12, 26);
   b.floor(m.paving, 0, -0.01, 3, 52, 6);
 
